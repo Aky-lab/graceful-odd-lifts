@@ -10,7 +10,7 @@
 \title{\bfseries\color{ink} Completing the odd differences of a doubled graceful tree}
 \author{Akram Younso\\ \small Project director and contact person\\
 \small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
-\date{13 December 2026}
+\date{14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -38,11 +38,13 @@ For the forest $F$ above the following hold, separately.
 \end{enumerate}
 \end{theorem}
 All completions are graceful since they are forests with $n-1$ distinct lengths. No conclusion prescribes the final tree shape.
+In the terminology surveyed in \cite{gallian}, the final labeling is ordinary graceful. Here the adjective odd describes only the lengths still missing after the initial placement.
+
 \section{Components and the descending algorithm}
 
 Contract $F$. There are $h+1$ nodes, each entirely even or entirely odd.
 Use $A_i,B_i$ for the nodes containing $2i,2i+1$ respectively. At odd
-order $A_h=A_0$ since the largest even length is $2h$.
+order $A_h=A_0$ since the only pair at distance $2h$ is $0,2h$, and its edge lies in $F$.
 The $h$ links
 
 \[
@@ -54,6 +56,8 @@ contracting $F$ connects the graph, as contraction of those links gives
 $J$. In particular any $s>0$ full pairs of ranks $\{2i,2i+1\}$ touch at
 least $s+1$ different nodes. At even order $h\ge2$ we also have
 $A_0=A_{h-1}$ or $B_0=B_{h-1}$ by the maximum edge of $J$.
+
+For example, take $h=4,n=8$ and $J$ the star at zero. Put its edges to 1 and 3 in the even copy and its edge to 2 in the odd copy. Then $A_0=A_1=A_3$, $B_0=B_2$ and the remaining nodes are $A_2,B_1,B_3$. The links join the first two nodes and attach the three others as leaves. The length-five candidates $05,16,27$ (pairs of ranks) join the first two nodes twice and add the node $B_3$, giving rank two.
 
 Index the odd lengths by $i=0,\ldots,h-1$ in descending order, so
 $d_i=2h-1-2i$. After the first $i$ successful choices there are
@@ -95,7 +99,7 @@ r(S)\ \ge\ \min(h,2t-2),\qquad
 r(S)\ \ge\ \min(b+1,\lceil(h+1)/2\rceil). \tag{1}
 \]
 
-The second bound follows from the node count in Section 1 for $b<h/2$.
+For $0<b<h/2$ the two end intervals contain $2b$ full pairs, hence at least $2b+1$ nodes, giving integer rank at least $b+1$. For $b=0$ any candidate has opposite parities and gives rank one.
 In this range $2b+1\le h$, so the low and high intervals are disjoint
 even in the equality case. For $b\ge h/2$ the edges of length $d_b$
 touch every rank of $[0,2h-1]$.
@@ -106,7 +110,7 @@ For the first bound take $t\ge2$ and let $a$ be the second largest index.
 contracting $F$. The two shortest lengths $d_b,d_a$ sum to at most $2h$.
 Edges of length $d_b$ connect each residue class modulo $d_b$. The edges
 of length $d_a$ from every rank in $[0,d_b-1]$ then reduce the components
-to residue classes modulo $g=\gcd(d_b,d_a)$, by cyclic addition.
+to residue classes modulo $g=\gcd(d_b,d_a)$, by cyclic addition. Indeed the largest endpoint is $d_b-1+d_a\le2h-1$. The contracted edges give the map $x\mapsto x+d_a$ on the whole group modulo $d_b$. Its undirected components are the cosets of the generated subgroup, indexed by residues modulo $g$.
 Process further lengths $d$ of $S$ in increasing order while $d\le2h-g$.
 Each replaces $g$ by $\gcd(g,d)$ by the same reasoning. If $g=1$ the
 graph is connected on the first $2h$ ranks and the rank on $K$ is $h$.
@@ -116,11 +120,10 @@ two distinct odd multiples have sum at least $4g$. All processed lengths are at 
 $2h-g$, including the first two since $d_a\le2h-d_b$. The odd multiples
 $(2j-1)g\le2h-g$ number at most $h/g$. At most $(g-1)/2$ further
 odd lengths exceed $2h-g$. Hence $2t-2\le2h/g+g-3\le h+1-g$,
-where the last inequality follows from $(g-2)(2g-h)\le0$.
+since $t\le h/g+(g-1)/2$. Subtracting $h+1-g$ from the middle expression and multiplying by $g$ gives $(g-2)(2g-h)$, so use $(g-2)(2g-h)\le0$.
 There are at most $g$ components after the contraction, as required.
 
-\textbf{Case 2, $a+b<h-1$.} Put $P$ equal to the largest index for which
-$P-1,P\in S$, or zero if none. Then $2P<h$.
+\textbf{Case 2, $a+b<h-1$.} Put $P=\max(\{0\}\cup\{j:1\le j<h,\ j-1,j\in S\})$. Then $2P<h$.
 When $P>0$, one component after contraction touches all positions
 $0,\ldots,2P$ from both ends of $[0,2h-1]$. To see this, denote positions
 by $L_j=j$ and $R_j=2h-1-j$. The edges for the two consecutive indices
@@ -176,7 +179,7 @@ Write $L_j=j$ and $R_j=2h-1-j$. For index $i$ allow only
 \[
  L_{i+z}R_{i-z},\qquad z\in\{-2,-1,0,1\},
 \]
-when both ranks exist. Each fixed shift is a matching since its lower endpoints lie strictly below all its upper endpoints. We verify the rank test of Section 3 on this restricted family.
+when both ranks exist. Juxtaposition denotes the unordered pair $\{i+z,2h-1-i+z\}$, of difference $d_i$. Each fixed shift is a matching since its lower endpoints lie strictly below all its upper endpoints. We verify the rank test of Section 3 on this restricted family.
 
 Partition the indices into blocks $(0,1),(2,3),\ldots$ and a final singleton if $h$ is odd. Each double block $(a,a+1)$ represents two unit links of $K$, on the left $L_a,L_{a+1}$ and on the right $R_a,R_{a+1}$. A singleton represents the central link. Fix a nonempty index set $S$. Work in the union of its allowed edges after contraction of $F$. A link is counted when both endpoints are reached, even if they lie in different components.
 
@@ -200,13 +203,15 @@ Let $d$ count the distinct covered links so obtained, $k$ count selected indices
 \]
 Indeed each full block pays for itself, and each included nonfull double block contributes at least one surplus link whether empty or singly selected. An included empty singleton contributes one too. A region meeting two components has two distinct nonfull end blocks, since full interior generators extend on both sides and terminal generators join the parities. A one-component region needs only one surplus. If there is none, the region must start at the full first block, by considering its leftmost generator.
 
+Here is the accounting per merged region. A full double block gives two links for two indices, a selected singleton one for one, an empty double block at least one for zero, a singly selected double block two for one, and an empty singleton one for zero. Count only links assigned to that block. Thus overlaps never double count. The sum of the surpluses pays for each region's component count, except possibly one unit at the full first block. Counting a component occurring in two regions twice only increases the charge.
+
 Outside the regions each of the $s$ selected indices lies alone in a double block. Shifts $0,\pm1$ touch both links of that block, except for index zero alone, which touches at least one by the maximum edge of $J$ or the extra odd-order edge. Thus $u\ge2s-\eta$ further links are incident at both ends, where $\eta$ indicates this exception and $\eta+\delta\le1$.
 
 If there are no regions, the $u$ links touch at least $u+1$ nodes of the tree $K$, giving rank at least $s$. Otherwise all incident nodes number at least $d+u+1$, with at least $d+1$ in the $c$ distinguished components. Counting size minus one in those components and at least half the size elsewhere gives rank at least
 \[
  (d+u+1+d+1)/2-c\ge k+s+1-\delta-\eta/2\ge |S|.
 \]
-This proves the degree assertion. We do not claim four is optimal.
+The displayed bound adds half the size of the distinguished components to half the total incident count, and deducts one per distinguished component. Substitution gives $d+u/2+1-c\ge k+s+1-\delta-\eta/2$, and the two exceptions cannot coexist. This proves the degree assertion. We do not claim four is optimal.
 
 
 \paragraph{A narrow window that fails.}
@@ -246,7 +251,7 @@ the smaller order. This identifies ranks in different parity layers and
 need not contract actual odd edges.
 
 Such a statement for all $T$ would suffice for GTC by strong induction.
-For the direct projection at a *fixed* smaller order the choices are
+For the direct projection at a \emph{fixed} smaller order the choices are
 especially simple. Place each doubled edge on one layer as at the start
 of this note. Take the odd lengths largest first. The greedy theorem
 shows the search is exhaustive without dead ends as long as the final
@@ -258,10 +263,15 @@ vertex, outside the conclusion of \S{}4 when $h>4$.
 
 For each target we searched for a caterpillar quotient, meaning a tree whose nonleaf vertices induce a path or a single vertex, allowing the empty case. An independent checker enumerates quotient orders by choosing lower endpoints in descending length order and rejecting cycles. It groups orders by tree isomorphism using sorted rooted encodings at the center or centers, and identifies complementary orders. For each target certificate it checks the full list of classes for one quotient, reconstructs the target edges by length, tests acyclicity and the indicated projection, and checks that every witness gives the same target shape. Targets are distinct and their count agrees at each order with the unrooted tree count. For reproducibility, if $T(x)$ counts rooted trees, the checker uses $T=x\prod_{j\ge1}(1-x^j)^{-[x^j]T}$ by the multiset of children and $T-(T^2-T(x^2))/2$ for free trees. Indeed rooting at a vertex or an edge and subtracting directed-edge rootings counts each free tree once by pairing each noncentral root with the first incidence toward the center in the subdivided tree.
 
+Equivalently, for a certificate with target shape $T$ and quotient $J$, the set of projected classes witnessed by the accepted orders of $T$ must contain the entire independently generated list for $J$. A single uncovered class rejects this certificate. A universal existence proof for such certificates would imply the conjecture, whereas the free-shape theorems alone give no control of that coverage.
+
 The check covers 32,506 shapes at orders three through sixteen, using 51,842 direct and 5,944 reflected witnesses. This is finite evidence only. Separately we checked both rank bounds and the four-shift test on 1,602,297 nonempty subsets for 15,143 forests through order fourteen, all 56,086 proper descending prefixes through order eleven, and the prescription test against direct search for 17,282 single and 2,289 sampled multiple prescriptions.
+\paragraph{Source and verification.} The \href{https://github.com/Aky-lab/graceful-odd-lifts/releases/tag/v1.1}{versioned release} contains the TeX source, PDF and local checks with reproduction instructions. These checks cover only the stated parts of the argument.
+
 \begin{thebibliography}{9}
 \bibitem{bh} H.~J. Broersma and C. Hoede, Another equivalent of the graceful tree conjecture, \emph{Ars Combinatoria} 51 (1999), 183--192.
 \bibitem{rado} R. Rado, \href{https://doi.org/10.1093/qmath/os-13.1.83}{A theorem on independence relations}, \emph{Quart. J. Math.} 13 (1942), 83--89.
+\bibitem{gallian} J. A. Gallian, \href{https://doi.org/10.37236/27}{\emph{A Dynamic Survey of Graph Labeling}}, Electronic Journal of Combinatorics, DS6.
 \end{thebibliography}
 
 \paragraph{Contributions and research support.}
